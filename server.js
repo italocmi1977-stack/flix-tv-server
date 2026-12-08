@@ -11,13 +11,12 @@ app.use(cors());
 app.use(express.json({ limit: '20kb' }));
 
 const sessions = new Map();
-
 const DNS_PERMITIDO = '5tv.club';
+const API_BASE = 'https://flix-tv-server.onrender.com';
 
 function validarDNS(dns) {
   try {
     const url = new URL(dns);
-
     return (
       ['http:', 'https:'].includes(url.protocol) &&
       url.hostname.toLowerCase() === DNS_PERMITIDO &&
@@ -31,7 +30,6 @@ function validarDNS(dns) {
 
 function obterSessao(token) {
   const sessao = sessions.get(token);
-
   if (!sessao) return null;
 
   if (Date.now() > sessao.expira) {
@@ -124,7 +122,7 @@ function reescreverPlaylist(texto, base, token) {
     try {
       const absoluta = new URL(valor, base).toString();
 
-      return `/hls/${token}/resource?url=${encodeURIComponent(absoluta)}`;
+      return `${API_BASE}/hls/${token}/resource?url=${encodeURIComponent(absoluta)}`;
     } catch {
       return valor;
     }
@@ -277,9 +275,7 @@ app.get('/hls/:token/:tipo/:id.:ext', async (req, res) => {
     }
 
     const { tipo, id, ext } = req.params;
-
     const url = urlDoConteudo(sessao, tipo, id, ext);
-
     const resposta = await consultarConteudo(url, req);
 
     if (ext.toLowerCase() === 'm3u8') {
@@ -309,7 +305,6 @@ app.get('/hls/:token/:tipo/:id.:ext', async (req, res) => {
     }
 
     encaminharCabecalhos(resposta, res);
-
     res.status(resposta.status);
 
     resposta.data.on('error', error => {
@@ -349,7 +344,6 @@ app.get('/hls/:token/resource', async (req, res) => {
     }
 
     const resposta = await consultarConteudo(url, req);
-
     const tipo = resposta.headers['content-type'] || '';
 
     if (
@@ -382,7 +376,6 @@ app.get('/hls/:token/resource', async (req, res) => {
     }
 
     encaminharCabecalhos(resposta, res);
-
     res.status(resposta.status);
     resposta.data.pipe(res);
 
