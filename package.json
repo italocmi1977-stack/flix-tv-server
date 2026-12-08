@@ -1,0 +1,21 @@
+{
+  "name": "flix.app",
+  "version": "1.0.0",
+  "description": "",
+  "main": "xtream.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/cli": "^9.1.1",
+    "@capacitor/core": "^9.1.1",
+    "axios": "^1.22.0",
+    "cors": "^2.8.6",
+    "express": "^5.3.0"
+  }
+}
